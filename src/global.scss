@@ -25,6 +25,13 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
+/* Paleta compartida: la misma identidad en home y shop */
+:root {
+  --app-gradient: linear-gradient(355deg, rgba(14, 20, 140, 1) 0%, rgba(72, 88, 120, 1) 50%, rgba(15, 105, 58, 1) 100%);
+  --app-gold: #ffcb47;
+  --app-ink: #16162b;
+}
+
 /**
  * Ionic Dark Mode
  * -----------------------------------------------------

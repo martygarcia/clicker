@@ -1,0 +1,146 @@
+{
+    "items": [
+        {
+            "name": "Poké Ball",
+            "description": "Una bola para capturar Pokémon salvajes.",
+            "explicacion": "Qué hace en tu juego: multiplica el valor de cada click por 1.1. Es la más barata, aunque la más débil: úsala para arrancar.",
+            "accion": "sumar_multiplicador",
+            "multiplicador": 1.1,
+            "img_url": "assets/img/pokeball.jpg",
+            "price": 50
+        },
+        {
+            "name": "Super Ball",
+            "description": "Bola mejorada con mayor tasa de captura.",
+            "explicacion": "Qué hace en tu juego: multiplica el valor de cada click por 1.3. Cuesta 600: la intermedia para seguir subiendo sin llegar a las caras.",
+            "accion": "sumar_multiplicador",
+            "multiplicador": 1.3,
+            "img_url": "assets/img/superball.jpg",
+            "price": 600
+        },
+        {
+            "name": "Ultra Ball",
+            "description": "Bola avanzada con alta tasa de captura.",
+            "explicacion": "Qué hace en tu juego: multiplica el valor de cada click por 1.5. Gama media-alta.",
+            "accion": "sumar_multiplicador",
+            "multiplicador": 1.5,
+            "img_url": "assets/img/ultraball.jpg",
+            "price": 1200
+        },
+        {
+            "name": "Master Ball",
+            "description": "La bola perfecta: captura cualquier Pokémon sin fallos.",
+            "explicacion": "Qué hace en tu juego: dobla el valor de cada click (×2). La más cara (9000) y la más golosa a largo plazo.",
+            "accion": "sumar_multiplicador",
+            "multiplicador": 2,
+            "img_url": "assets/img/masterball.jpg",
+            "price": 9000
+        },
+        {
+            "name": "Poción",
+            "description": "Restaura 20 PS de un Pokémon.",
+            "explicacion": "Qué hace en tu juego: de momento no hace nada, solo se descuenta el precio y queda en tus compras. Es tu hueco para inventarle un efecto en el switch.",
+            "accion": "sin_efecto",
+            "img_url": "assets/img/pocion.jpg",
+            "price": 300
+        },
+        {
+            "name": "Poción Super",
+            "description": "Restaura 50 PS de un Pokémon.",
+            "explicacion": "Qué hace en tu juego: de momento no hace nada, solo se descuenta el precio y queda en tus compras. Es tu hueco para inventarle un efecto en el switch.",
+            "accion": "sin_efecto",
+            "img_url": "assets/img/superpocion.jpg",
+            "price": 700
+        },
+        {
+            "name": "Revivir",
+            "description": "Revive a un Pokémon derrotado con la mitad de sus PS.",
+            "explicacion": "Qué hace en tu juego: de momento no hace nada, solo se descuenta el precio y queda en tus compras. Es tu hueco para inventarle un efecto en el switch.",
+            "accion": "sin_efecto",
+            "img_url": "assets/img/revivir.jpg",
+            "price": 1500
+        },
+        {
+            "name": "Antídoto",
+            "description": "Cura el envenenamiento de un Pokémon.",
+            "explicacion": "Qué hace en tu juego: de momento no hace nada, solo se descuenta el precio y queda en tus compras. Es tu hueco para inventarle un efecto en el switch.",
+            "accion": "sin_efecto",
+            "price": 100
+        },
+        {
+            "name": "Caramelo Raro",
+            "description": "Objeto de intercambio para evolucionar ciertos Pokémon.",
+            "explicacion": "Qué hace en tu juego: activa tu flag x2, así que a partir de ese momento cada click vale el doble. Como x2 es un booleano, solo hace falta comprarlo una vez.",
+            "accion": "duplicar",
+            "price": 4800
+        },
+        {
+            "name": "Piedra Fuego No estoy seguro de hacerlo",
+            "description": "Piedra que evoluciona Pokémon como Charmeleon o Growlithe.",
+            "explicacion": "Qué hace en tu juego: de momento no hace nada, solo se descuenta el precio y queda en tus compras. Es tu hueco para inventarle un efecto en el switch.",
+            "accion": "sin_efecto",
+            "price": 2100
+        },
+        {
+            "name": "Hierba Curativa",
+            "description": "Cura los problemas de estado de un Pokémon.",
+            "explicacion": "Qué hace en tu juego: de momento no hace nada, solo se descuenta el precio y queda en tus compras. Es tu hueco para inventarle un efecto en el switch.",
+            "accion": "sin_efecto",
+            "price": 150
+        },
+        {
+            "name": "Bicicleta",
+            "description": "Te permite moverte mucho más rápido por la región.",
+            "explicacion": "Qué hace en tu juego: de momento no hace nada, solo se descuenta el precio y queda en tus compras. Es tu hueco para inventarle un efecto en el switch.",
+            "accion": "sin_efecto",
+            "price": 2500
+        }
+    ],
+    "pokemons": [
+        {
+            "name": "Mystery Ball Bronce",
+            "description": "Criatura terrestre de baja amenaza. Anida en las rutas iniciales y no suele huir si la miras fijamente.",
+            "explicacion": "Qué hace en tu juego: es la entrada al gacha. Cuesta 200 y tiene un 50% de probabilidad de salirte: la mitad de las tiradas. Lo barato para empezar a llenar la pokedex sin arruinarte.",
+            "rareza": "Común",
+            "probabilidad": 50,
+            "img_url": "assets/img/bronze.jpg",
+            "price": 200
+        },
+        {
+            "name": "Mystery Ball Plata",
+            "description": "Criatura voladora de reflejos plateados. Vuela tan bajo que casi roza el suelo, pero nadie la alcanza corriendo.",
+            "explicacion": "Qué hace en tu juego: sube un escalón. Cuesta 750 y sale 27 de cada 100 veces. Es el paso natural cuando la bronce ya se te queda corta.",
+            "rareza": "Poco común",
+            "probabilidad": 27,
+            "img_url": "assets/img/silver.jpg",
+            "price": 750
+        },
+        {
+            "name": "Mystery Ball Oro",
+            "description": "Criatura acuática de brillo dorado. Solo emerge cuando el agua está en calma y el cielo despejado.",
+            "explicacion": "Qué hace en tu juego: gama media-alta. Cuesta 2400 y tiene un 15% de probabilidad. Aquí ya empiezas a notar el precio en cada tirada.",
+            "rareza": "Raro",
+            "probabilidad": 15,
+            "img_url": "assets/img/gold.jpg",
+            "price": 2400
+        },
+        {
+            "name": "Mystery Ball Diamante",
+            "description": "Criatura de cuerpo cristalino que refracta la luz. Su aspecto cambia con la temperatura y con el ánimo del que la observa.",
+            "explicacion": "Qué hace en tu juego: ya es caro de verdad. Cuesta 7000 y solo un 6% de probabilidad. Cada tirada de aquí arriba se nota en el bolsillo.",
+            "rareza": "Épico",
+            "probabilidad": 6,
+            "img_url": "assets/img/diamond.jpg",
+            "price": 7000
+        },
+        {
+            "name": "Mystery Ball Cósmico",
+            "description": "Criatura nacida entre estrellas. Duerme millones de años y solo despierta cuando la región entera está en peligro.",
+            "explicacion": "Qué hace en tu juego: la cúspide. Cuesta 20000 y tiene un 2% de probabilidad. Si te sale, es la pieza que enseñas en la pokedex.",
+            "rareza": "Legendario",
+            "probabilidad": 2,
+            "img_url": "assets/img/cosmic.jpg",
+            "price": 20000
+        }
+    ]
+}

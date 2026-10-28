@@ -1,0 +1,208 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+// ion-tabs se posiciona absolute a todo el alto del host (verificado en su
+// fuente), así que ocupa el modal entero y la barra vive dentro.
+ion-tabs {
+    height: 100%;
+}
+
+// El fondo vive en ion-content (#background-content está posicionado
+// de forma fija detrás del scroll), así que no se desplaza con la lista.
+ion-content {
+    --background: var(--app-gradient);
+    --color: #fff;
+}
+
+// Barra de pestañas: mismo idioma visual que el resto (píldoras oscuras y dorado)
+ion-tab-bar {
+    --background: rgba(8, 8, 8, 0.55);
+    --border: 1px solid rgba(255, 255, 255, 0.12);
+    --color: rgba(255, 255, 255, 0.65);
+}
+
+ion-tab-button {
+    --color: rgba(255, 255, 255, 0.65);
+    --color-selected: var(--app-gold);
+    --background: transparent;
+    --background-focused: rgba(255, 255, 255, 0.12);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+// Pestaña Pokemons: de momento sin contenido
+.shop-body--vacio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .vacio {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+}
+
+.shop-body {
+    width: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding-bottom: 1rem;
+    text-align: center;
+
+    ion-title {
+        margin: 1rem;
+        font-size: clamp(2rem, 10vw, 4rem);
+        font-weight: bold;
+        color: #fff;
+
+        .shop-clicks {
+            color: var(--app-gold);
+        }
+    }
+
+    ion-grid {
+        width: 95%;
+    }
+
+    // Cada item con el aspecto de "píldora" oscuro (antes solo lo tenía ion-row)
+    ion-item {
+        --background: rgba(8, 8, 8, 0.35);
+        --border-radius: 5rem;
+        --min-height: 64px;
+        --padding-start: 1rem;
+        --padding-end: 0.5rem;
+        --inner-padding-end: 0.5rem;
+        --color: #fff;
+
+        margin: 0.5rem 0;
+        font-size: 1.1rem;
+        font-weight: bold;
+        transition: transform 0.1s ease;
+
+        // Feedback al tocar la fila
+        &:active {
+            transform: scale(0.98);
+        }
+
+        ion-avatar {
+            width: 48px;
+            height: 48px;
+            box-sizing: border-box;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            // Marco circular idéntico para todas las filas
+            border-radius: 50%;
+            overflow: hidden;
+            // Fondo sutil: aunque el icono traiga transparentes, el círculo
+            // se ve del mismo tamaño en todos los objetos
+            background: rgba(255, 255, 255, 0.08);
+
+            img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                // contain en vez de cover: la imagen entera siempre cabe
+                // dentro del círculo y ninguna queda recortada
+                object-fit: contain;
+            }
+        }
+
+        // El nombre ocupa el espacio libre, el precio va a su lado
+        ion-label {
+            color: #fff;
+            text-align: left;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        ion-label.item-price {
+            flex: 0 1 auto;
+            white-space: nowrap;
+            text-align: right;
+            color: var(--app-gold);
+            margin-right: 0.5rem;
+        }
+
+        ion-button {
+            margin: 0;
+            --background: var(--app-gold);
+            --background-disabled: rgba(255, 255, 255, 0.15);
+            --color: var(--app-ink);
+            --color-disabled: rgba(255, 255, 255, 0.45);
+            --border-radius: 999px;
+            --padding-start: 0.9rem;
+            --padding-end: 0.9rem;
+            font-weight: 700;
+        }
+    }
+
+    ion-row {
+        border-radius: 5rem;
+        background-color: rgba(8, 8, 8, 0.219);
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin: 0.5rem 0 0 0;
+        color: #fff;
+    }
+
+    ion-button {
+        margin: 1rem 0 0 0;
+    }
+
+    .no_back {
+        background-color: transparent;
+    }
+
+    .close-button {
+        --background: rgba(255, 255, 255, 0.14);
+        --color: #fff;
+        --border-radius: 999px;
+        font-weight: 700;
+    }
+}
+
+// Contenido del popover de vista previa. Aunque el popover abre en una
+// "ventana" flotante, el <ng-template> se sigue renderizando dentro de la
+// plantilla del componente, así que estas reglas le llegan igual.
+ion-popover {
+    --width: 260px;
+
+    // El popover por defecto captura el ratón en su interior, y por eso
+    // Ionic lo mantiene abierto mientras el cursor vaya hacia él. Al
+    // anular los eventos de puntero, el cursor "atraviesa" el cartel y
+    // nunca puede sostenerlo: en cuanto sale de la fila, relatedTarget
+    // ya no es el popover y se cierra al instante.
+    // Consecuencia: dentro del cartel no se puede hacer click ni
+    // seleccionar texto (es una vista previa de solo lectura).
+    pointer-events: none;
+
+    .item-preview {
+        padding: 0.9rem 1rem;
+        text-align: left;
+        color: #fff;
+
+        h3 {
+            margin: 0 0 0.35rem 0;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        p {
+            margin: 0 0 0.6rem 0;
+            font-size: 0.85rem;
+            line-height: 1.3;
+            opacity: 0.85;
+        }
+
+        .precio {
+            display: inline-block;
+            padding: 0.15rem 0.6rem;
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+    }
+}

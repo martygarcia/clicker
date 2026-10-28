@@ -1,27 +1,77 @@
-#container {
+ion-content {
+  --background: var(--app-gradient);
+  --color: #fff;
+}
+
+ion-toolbar {
+  --background: transparent;
+  --color: #fff;
+}
+
+.game {
+  min-height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 4.5rem 1rem 2rem;
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.score {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  &__value {
+    font-size: clamp(2.75rem, 14vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--app-gold);
+    text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__label {
+    font-size: 1rem;
+    font-weight: 600;
+    opacity: 0.85;
+  }
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+.clicker {
+  width: min(62vw, 16rem);
+  height: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: manipulation;
+  transition: transform 0.12s ease;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
 
-  color: #8c8c8c;
+  // Ratón
+  &:hover {
+    transform: scale(1.05);
+  }
 
-  margin: 0;
+  // Tacto: :active sí se dispara al tocar, :hover no
+  &:active {
+    transform: scale(0.93);
+  }
 }
 
-#container a {
-  text-decoration: none;
+.shop-button {
+  --background: var(--app-gold);
+  --color: #16162b;
+  --border-radius: 999px;
+  font-weight: 700;
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clicker {
+    transition: none;
+  }
 }

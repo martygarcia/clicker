@@ -1,0 +1,93 @@
+<ion-tabs no-router>
+  <!-- PESTAÑA 1: ITEMS (la tienda actual) -->
+  <ion-tab tab="items">
+    <div class="ion-page">
+      <ion-content>
+        <div class="shop-body">
+          <!-- TITLE -->
+          <ion-title>
+            SHOP <span class="shop-clicks">{{clicks}}</span> Clicks
+          </ion-title>
+
+          <ion-grid>
+            @for (i of items; track i.key) {
+            <ion-item id="item-{{ i.key }}"
+              (pointerenter)="alEntrar()"
+              (click)="alTocar(i.key)">
+              <ion-avatar slot="start">
+                <!-- Imagen real del JSON; si el objeto no tiene img_url, comodín -->
+                <img [src]="i.img_url ?? 'assets/img/image.png'" [alt]="i.name" />
+              </ion-avatar>
+              <ion-label class="item-name">{{ i.name }}</ion-label>
+              <ion-label class="item-price"> {{ i.price }} $</ion-label>
+              <ion-button [disabled]="i.price > clicks" (click)="buyItem(i)">
+                Comprar
+              </ion-button>
+            </ion-item>
+
+            <!-- Cartelito de vista previa, sin lógica nuestra para el ratón:
+                 - `trigger` la ancla junto a la fila (sin él, Ionic la centra).
+                 - `triggerAction="hover"` la abre al pasar y la CIERRA SOLA en
+                   cuanto sale el cursor (con un pequeño retardo al abrir, para
+                   que no parpadee al pasar rápido por encima).
+                 - `[isOpen]` solo interviene al tocar/clicar la fila.
+                 - `pointer-events: none` evita que el cursor se quede "pegado". -->
+            <ion-popover
+              trigger="item-{{ i.key }}"
+              triggerAction="hover"
+              [isOpen]="previewAbierto === i.key"
+              (didDismiss)="previewAbierto = null"
+              side="end"
+              alignment="center">
+              <ng-template>
+                <div class="item-preview">
+                  <h3>{{ i.name }}</h3>
+                  <p>{{ i.description }}</p>
+                  <span class="precio">{{ i.price }} $</span>
+                </div>
+              </ng-template>
+            </ion-popover>
+            }
+          </ion-grid>
+
+          <!-- grid de boton cerrar -->
+          <ion-grid>
+            <ion-row class="no_back">
+              <ion-col></ion-col>
+              <ion-col>
+                <ion-button class="close-button" (click)="cancel()">Cerrar</ion-button>
+              </ion-col>
+              <ion-col></ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+
+        <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+          <ion-infinite-scroll-content></ion-infinite-scroll-content>
+        </ion-infinite-scroll>
+      </ion-content>
+    </div>
+  </ion-tab>
+
+  <!-- PESTAÑA 2: POKEMONS (de momento vacía) -->
+  <ion-tab tab="pokemons">
+    <div class="ion-page">
+      <ion-content>
+        <div class="shop-body shop-body--vacio">
+          <p class="vacio">Próximamente</p>
+        </div>
+      </ion-content>
+    </div>
+  </ion-tab>
+
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="items">
+      <ion-icon name="bag"></ion-icon>
+      Items
+    </ion-tab-button>
+    <ion-tab-button tab="pokemons">
+      <ion-icon name="paw"></ion-icon>
+      Pokemons
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

@@ -1,0 +1,34 @@
+<ion-content>
+  <div class="inv-body">
+    <h1>INVENTARIO</h1>
+
+    <!-- Tarjetas: foto, stock, nombre y descripción -->
+    <div class="inv-grid">
+      @for (i of inventario; track i.name) {
+      <ion-card class="item-card">
+        <div class="item-card__media">
+          @if (i.img_url) {
+          <img class="item-card__img" [src]="i.img_url" [alt]="i.name" />
+          } @else {
+          <span class="item-card__noimg">{{ i.name.charAt(0) }}</span>
+          }
+          <span class="item-card__stock">x{{ i.cantidad }}</span>
+        </div>
+
+        <ion-card-header>
+          <ion-card-title class="item-card__name">{{ i.name }}</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content class="item-card__desc">
+          {{ i.descripccion }}
+        </ion-card-content>
+      </ion-card>
+      } @empty {
+      <p class="vacio">Todavía no hay tarjetas que mostrar.</p>
+      }
+    </div>
+
+    <ion-button class="close-button" (click)="cancel()">Cerrar</ion-button>
+
+  </div>
+</ion-content>
