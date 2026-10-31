@@ -1,0 +1,86 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Combate</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (!combateIniciado) {
+    <h2>Elige 3 Pokémon</h2>
+    <p>Seleccionados: {{ seleccionados.length }}/3</p>
+
+    @for (p of pokemones; track p.name) {
+      <div class="pkm-card" [class.seleccionado]="estaSeleccionado(p)" [class.debilitado]="(p.ps_actual ?? p.ps_max ?? 0) <= 0" (click)="toggle(p)">
+        @if (p.img_url) {
+          <img class="pkm-img" [src]="p.img_url" [alt]="p.name" />
+        }
+        <div class="pkm-info">
+          <strong>{{ p.name }}</strong>
+          <span>Tipo: {{ p.tipo_combate || p.tipo }}</span>
+          <span>PS: {{ p.ps_actual }}/{{ p.ps_max }}</span>
+        </div>
+      </div>
+    }
+
+    @if (pokemones.length === 0) {
+      <p>Aún no tienes ningún Pokémon.</p>
+    }
+
+    <ion-button expand="block" color="primary" (click)="empezar()">
+      Empezar combate
+    </ion-button>
+    <ion-button expand="block" color="danger" (click)="cancel()">Cerrar</ion-button>
+  } @else {
+    <div class="arena">
+      <div class="fighter">
+        @if (currentU?.img_url) {
+          <img class="fighter-img" [src]="currentU.img_url" [alt]="currentU.name" />
+        }
+        <p class="fighter-name">{{ currentU?.name }}</p>
+        <p class="fighter-tipo">{{ currentU?.tipo }}</p>
+        <p class="fighter-hp">{{ currentU?.hp }} / {{ currentU?.hpMax }}</p>
+        <ion-progress-bar [value]="currentU ? currentU.hp / currentU.hpMax : 0" color="success"></ion-progress-bar>
+        <div class="dmg-layer">
+          @for (d of damageAnim; track d.id) {
+            @if (d.side === 'u') {
+              <span class="dmg-num">-{{ d.amount }}</span>
+            }
+          }
+        </div>
+      </div>
+      <div class="fighter">
+        @if (currentO?.img_url) {
+          <img class="fighter-img" [src]="currentO.img_url" [alt]="currentO.name" />
+        }
+        <p class="fighter-name">{{ currentO?.name }}</p>
+        <p class="fighter-tipo">{{ currentO?.tipo }}</p>
+        <p class="fighter-hp">{{ currentO?.hp }} / {{ currentO?.hpMax }}</p>
+        <ion-progress-bar [value]="currentO ? currentO.hp / currentO.hpMax : 0" color="danger"></ion-progress-bar>
+        <div class="dmg-layer">
+          @for (d of damageAnim; track d.id) {
+            @if (d.side === 'o') {
+              <span class="dmg-num">-{{ d.amount }}</span>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (mostrarGacha && premio) {
+    <div class="gacha-overlay">
+      <div class="gacha-card">
+        <img class="gacha-img" [src]="premio.img_url" [alt]="premio.name" />
+        <p class="gacha-nombre">{{ premio.name }}</p>
+      </div>
+    </div>
+  }
+
+  @if (mostrarDerrota) {
+    <div class="gacha-overlay">
+      <div class="gacha-card">
+        <p class="gacha-nombre">Suerte la próxima vez</p>
+      </div>
+    </div>
+  }
+</ion-content>

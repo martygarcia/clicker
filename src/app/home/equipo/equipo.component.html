@@ -1,0 +1,52 @@
+<ion-content>
+  <div class="inv-body">
+    <h1>EQUIPO</h1>
+
+    <!-- Tarjetas: foto, stock, nombre y descripción (solo Pokémon) -->
+    <div class="inv-grid">
+      @for (i of pokemones; track i.name) {
+      <ion-card class="item-card">
+        <div class="item-card__media">
+          @if (i.img_url) {
+          <img class="item-card__img" [src]="i.img_url" [alt]="i.name" />
+          } @else {
+          <span class="item-card__noimg">{{ i.name.charAt(0) }}</span>
+          }
+          <span class="item-card__stock">x{{ i.cantidad }}</span>
+        </div>
+
+        <ion-card-header>
+          <ion-card-title class="item-card__name">{{ i.name }}</ion-card-title>
+          <p class="item-card__tipo">{{ i.tipo_combate || i.tipo }}</p>
+        </ion-card-header>
+
+        <!-- Barra de vida: ps_actual sobre ps_max. El cociente deja a
+            todos en la misma escala 0-1 -->
+        <div class="ps">
+          <ion-progress-bar
+            [value]="ratio(i)"
+            [color]="colorVida(i)">
+          </ion-progress-bar>
+          <span class="ps__texto">{{ i.ps_actual }}/{{ i.ps_max }} PS</span>
+        </div>
+
+        <ion-card-content class="item-card__desc">
+          {{ i.descripccion }}
+        </ion-card-content>
+
+        @if (i.ps_actual <= 0) {
+          <ion-button expand="block" color="danger" (click)="revivir(i)">Revivir</ion-button>
+        } @else {
+          <ion-button expand="block" color="primary" (click)="curar(i, 'pocion')">Poción</ion-button>
+          <ion-button expand="block" color="secondary" (click)="curar(i, 'super')">Super Poción</ion-button>
+        }
+      </ion-card>
+      } @empty {
+      <p class="vacio">Todavía no tienes ningún Pokémon.</p>
+      }
+    </div>
+
+    <ion-button class="close-button" (click)="cancel()">Cerrar</ion-button>
+
+  </div>
+</ion-content>

@@ -42,3 +42,27 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Estilo global consistente */
+ion-button {
+  --border-radius: 999px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.shop-button ion-icon {
+  color: var(--app-ink);
+}
+
+.close-button,
+ion-button[color="danger"] {
+  --background: #e53935;
+  --color: #fff;
+}
+
+ion-card {
+  --background: rgba(8, 8, 8, 0.35);
+  --color: #fff;
+  --border-radius: 1rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}

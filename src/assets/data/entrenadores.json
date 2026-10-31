@@ -1,0 +1,160 @@
+{
+  "entrenadores": [
+    {
+      "name": "Líder Brock",
+      "tipo": "roca",
+      "pokemons": [
+        {
+          "name": "Geodude",
+          "tipo": "roca",
+          "ps": 40,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/74.png"
+        },
+        {
+          "name": "Onix",
+          "tipo": "roca",
+          "ps": 35,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/95.png"
+        },
+        {
+          "name": "Kabuto",
+          "tipo": "roca",
+          "ps": 30,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/140.png"
+        }
+      ],
+      "recompensa": "assets/img/medalla_roca.png",
+      "medalla_nombre": "Medalla Roca"
+    },
+    {
+      "name": "Líder Misty",
+      "tipo": "agua",
+      "pokemons": [
+        {
+          "name": "Staryu",
+          "tipo": "agua",
+          "ps": 30,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/120.png"
+        },
+        {
+          "name": "Starmie",
+          "tipo": "agua",
+          "ps": 40,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/121.png"
+        },
+        {
+          "name": "Horsea",
+          "tipo": "agua",
+          "ps": 25,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/116.png"
+        }
+      ],
+      "recompensa": "assets/img/medalla_agua.png",
+      "medalla_nombre": "Medalla Agua"
+    },
+    {
+      "name": "Líder Lt. Surge",
+      "tipo": "electrico",
+      "pokemons": [
+        {
+          "name": "Voltorb",
+          "tipo": "electrico",
+          "ps": 30,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/100.png"
+        },
+        {
+          "name": "Pikachu",
+          "tipo": "electrico",
+          "ps": 35,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
+        },
+        {
+          "name": "Raichu",
+          "tipo": "electrico",
+          "ps": 50,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/26.png"
+        }
+      ],
+      "recompensa": "assets/img/medalla_electrio.png",
+      "medalla_nombre": "Medalla Electrico"
+    },
+    {
+      "name": "Líder Erika",
+      "tipo": "planta",
+      "pokemons": [
+        {
+          "name": "Tangela",
+          "tipo": "planta",
+          "ps": 45,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/114.png"
+        },
+        {
+          "name": "Weepinbell",
+          "tipo": "planta",
+          "ps": 40,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/70.png"
+        },
+        {
+          "name": "Vileplume",
+          "tipo": "planta",
+          "ps": 55,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/45.png"
+        }
+      ],
+      "recompensa": "assets/img/medalla_planta.png",
+      "medalla_nombre": "Medalla Planta"
+    },
+    {
+      "name": "Líder Blaine",
+      "tipo": "fuego",
+      "pokemons": [
+        {
+          "name": "Growlithe",
+          "tipo": "fuego",
+          "ps": 55,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/58.png"
+        },
+        {
+          "name": "Vulpix",
+          "tipo": "fuego",
+          "ps": 38,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/37.png"
+        },
+        {
+          "name": "Ponyta",
+          "tipo": "fuego",
+          "ps": 50,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/77.png"
+        }
+      ],
+      "recompensa": "assets/img/medalla_fuego.png",
+      "medalla_nombre": "Medalla Fuego"
+    },
+    {
+      "name": "Líder Sabrina",
+      "tipo": "psiquico",
+      "pokemons": [
+        {
+          "name": "Kadabra",
+          "tipo": "psiquico",
+          "ps": 40,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/64.png"
+        },
+        {
+          "name": "Mr. Mime",
+          "tipo": "psiquico",
+          "ps": 40,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/122.png"
+        },
+        {
+          "name": "Alakazam",
+          "tipo": "psiquico",
+          "ps": 55,
+          "img_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/65.png"
+        }
+      ],
+      "recompensa": "assets/img/medalla_psiquico.png",
+      "medalla_nombre": "Medalla Psiquico"
+    }
+  ]
+}

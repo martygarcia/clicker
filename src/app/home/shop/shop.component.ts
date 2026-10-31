@@ -1,5 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { IonGrid, IonCol, IonRow, IonButton, IonTitle, ModalController,InfiniteScrollCustomEvent,
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { IonGrid, IonCol, IonRow, IonButton, IonTitle, ModalController, PopoverController, InfiniteScrollCustomEvent,
   IonAvatar,
   IonContent,
   IonIcon,
@@ -23,6 +23,14 @@ type ShopItem = {
   price: number;
   // Opcional: algunos objetos del JSON no traen imagen propia
   img_url?: string;
+  // Opcional: multiplicador de clicks (solo items de tienda)
+  multiplicador?: number;
+};
+
+// Las Mystery Balls del JSON traen además rareza y probabilidad de éxito
+type Pokemon = ShopItem & {
+  rareza: string;
+  probabilidad: number;
 };
 
 @Component({
@@ -43,10 +51,9 @@ type ShopItem = {
   IonTabButton,
   IonTabs],
 })
-export class ShopComponent implements OnInit {
-
-  name!: string;
+export class ShopComponent implements OnInit, OnDestroy {
   items: ShopItem[] = [];
+  pokemons: Pokemon[] = [];
   clicks: number = 0;
 
   // Key del item cuya vista previa (popover) está abierta por toque/click.
@@ -58,6 +65,7 @@ export class ShopComponent implements OnInit {
   private pageSize = 8;
 
   private modalCtrl = inject(ModalController);
+  private popoverCtrl = inject(PopoverController);
 
   constructor() {
     // Iconos de la barra de pestañas (Items / Pokemons)
@@ -65,14 +73,21 @@ export class ShopComponent implements OnInit {
   }
 
   ngOnInit() {
-    // 10 items únicos del JSON: los paginamos de 8 en 8 para que, al llegar
-    // al final de la lista, el infinite scroll cargue los 2 que faltan.
+    // 12 items únicos del JSON: los paginamos de 8 en 8 para que, al llegar
+    // al final de la lista, el infinite scroll cargue los 4 que faltan.
     this.todos = data.items.map((item, indice) => ({
       ...item,
       key: `${indice}`,
     }));
 
     this.items = this.todos.slice(0, this.pageSize);
+
+    // 5 Mystery Balls: al ser tan pocas no hace falta paginarlas
+    this.pokemons = data.pokemons.map((poke, indice) => ({
+      ...poke,
+      key: `p${indice}`,
+    }));
+
     this.clicks = Number(localStorage.getItem('clicks'));
   }
 
@@ -91,6 +106,8 @@ export class ShopComponent implements OnInit {
 
 
   cancel() {
+    this.previewAbierto = null;
+    this.popoverCtrl.dismiss();
     return this.modalCtrl.dismiss(null, 'cancel');
   }
 
@@ -108,8 +125,22 @@ export class ShopComponent implements OnInit {
     this.previewAbierto = this.previewAbierto === key ? null : key;
   }
 
+  ngOnDestroy() {
+    this.previewAbierto = null;
+    this.popoverCtrl.dismiss();
+  }
+
   buyItem(item: ShopItem){
+    this.previewAbierto = null;
+    this.popoverCtrl.dismiss();
     return this.modalCtrl.dismiss(item, 'buy');
+  }
+
+  // Rol distinto para que home.page.ts sepa que es una tirada de gacha
+  buyPokemon(poke: Pokemon){
+    this.previewAbierto = null;
+    this.popoverCtrl.dismiss();
+    return this.modalCtrl.dismiss(poke, 'buy_pokemon');
   }
 
   // confirm() {

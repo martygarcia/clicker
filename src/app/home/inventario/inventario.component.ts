@@ -4,7 +4,7 @@ import { IonCard,
   IonCardHeader,
   IonCardTitle,
   IonButton, IonContent, ModalController } from '@ionic/angular';
-
+import entrenadores from '../../../assets/data/entrenadores.json'
 
 @Component({
   selector: 'app-inventario',
@@ -18,13 +18,28 @@ import { IonCard,
 export class InventarioComponent implements OnInit {
 
   inventario: any[] = [];
+  medallas: any[] = [];
+  todasMedallas: any[] = [];
+  vista: 'inventario' | 'medallas' = 'inventario';
 
   private modalCtrl = inject(ModalController);
 
   ngOnInit() {
-    // Leemos el inventario guardado. Si no hay nada, usamos un array vacío.
     const guardado = localStorage.getItem('inventario');
     this.inventario = JSON.parse(guardado ?? '[]');
+
+    const obtenidas = JSON.parse(localStorage.getItem('medallas') ?? '[]');
+    this.todasMedallas = (entrenadores as any).entrenadores.map((e: any) => ({
+      nombre: e.medalla_nombre,
+      foto: e.recompensa,
+      obtenida: obtenidas.some((m: any) =>
+        typeof m === 'string' ? m === e.medalla_nombre : m.nombre === e.medalla_nombre
+      ),
+    }));
+  }
+
+  toggleVista() {
+    this.vista = this.vista === 'inventario' ? 'medallas' : 'inventario';
   }
 
   cancel() {

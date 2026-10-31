@@ -1,13 +1,27 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Alex</ion-title>
     </ion-toolbar>
   </ion-header>
 
+  <!-- metemos los datos de las fotos de fondo -->
+  <div class="fondo-pokemons">
+    @for (p of pokemonsFondo; track p.id) {
+      <img
+        class="pokemon-fondo"
+        [src]="p.img"
+        [style.left.%]="p.x"
+        [style.top.%]="p.y"
+        [style.width.px]="p.tam"
+        [style.animation]="p.anim"
+        alt=""
+      />
+    }
+  </div>
+
   <div class="game">
     <div class="score">
-      <span class="score__value">{{ numero_conta.toFixed(1) }}</span>
+      <span class="score__value">{{ MostrarGeo(numero_conta) }}</span>
       <span class="score__label">Clicks</span>
     </div>
 
@@ -17,6 +31,14 @@
       src="assets/img/image.png"
       alt="Imagen del juego, pulsa para ganar clicks"
     />
+
+    <div class="click-nums">
+      @for (c of clicksAnim; track c.id) {
+        <span class="click-num" [style.left.%]="c.x" [style.top.%]="c.y">
+          +{{ MostrarGeo(c.valor) }}
+        </span>
+      }
+    </div>
 
     <ion-grid>
       <ion-row>
@@ -28,11 +50,38 @@
         </ion-col>
         <ion-col>
           <ion-button class="shop-button" shape="round" (click)="openInventario()">
-            <ion-icon name="cart" slot="start"></ion-icon>
+            <ion-icon name="cube" slot="start"></ion-icon>
             Inventario
+          </ion-button>
+        </ion-col>
+        <ion-col>
+          <ion-button class="shop-button" shape="round" (click)="openEquipo()">
+            <ion-icon name="paw" slot="start"></ion-icon>
+            Equipo
+          </ion-button>
+        </ion-col>
+        <ion-col>
+          <ion-button class="shop-button" shape="round" (click)="openCombatir()">
+            <ion-icon name="trophy" slot="start"></ion-icon>
+            Combatir
           </ion-button>
         </ion-col>
       </ion-row>
     </ion-grid>
   </div>
+
+  <!-- Overlay de revelación del gacha -->
+  @if (mostrarGacha()) {
+    <div class="gacha-overlay">
+      <div class="gacha-card">
+        @if (pokemonGanado) {
+          <img class="gacha-img" [src]="pokemonGanado.img_url" [alt]="pokemonGanado.name" />
+          <p class="gacha-nombre">{{ pokemonGanado.name }}</p>
+        } @else {
+          <img class="gacha-img gacha-img--vacio" src="assets/img/pokeball.jpg" alt="Vacío" />
+          <p class="gacha-nombre">¡La Mystery Ball estaba vacía!</p>
+        }
+      </div>
+    </div>
+  }
 </ion-content>

@@ -59,6 +59,7 @@ quiere aprender, no que le entregues la solución aplicada.
 - `2` espacios, comillas simples, punto y coma (`.editorconfig`). No hay Prettier ni
   formateador automático instalado: el formato es responsabilidad de quien edita.
 - No hay CI, hooks de git, lint-staged ni test de cobertura configurados.
+- **Ejecución:** los programas los ejecuta el usuario. No hace falta lanzar `npm run dev`, `npm run build`, `npm test`, etc. salvo que el usuario lo pida explícitamente o se necesite verificar un cambio concreto.
 
 ## Tests
 

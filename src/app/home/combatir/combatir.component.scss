@@ -1,0 +1,139 @@
+ion-content {
+  --background: var(--app-gradient);
+  --color: #fff;
+}
+
+.pkm-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  cursor: pointer;
+}
+
+.pkm-card.seleccionado {
+  outline: 2px solid var(--app-gold);
+}
+
+.pkm-card.debilitado {
+  background: rgba(255,0,0,0.25);
+  opacity: 0.6;
+}
+
+.pkm-img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.pkm-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gacha-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(0,0,0,0.55), rgba(0,0,0,0.85));
+  z-index: 1000;
+  animation: gacha-fade-in 0.3s ease-out;
+}
+
+.gacha-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 32px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(6px);
+  animation: gacha-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gacha-img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.gacha-nombre {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.arena {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.fighter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 40%;
+}
+
+.fighter-img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  animation: shake 0.4s ease-in-out;
+}
+
+.dmg-layer {
+  position: relative;
+  height: 0;
+}
+
+.dmg-num {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ff5252;
+  font-weight: 900;
+  font-size: 1.4rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  animation: dmgFloat 0.9s ease-out forwards;
+}
+
+.fighter-hp {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+@keyframes dmgFloat {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -40px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+@keyframes gacha-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes gacha-pop {
+  0%   { transform: scale(0.2) rotate(-12deg); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
