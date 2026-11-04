@@ -237,6 +237,7 @@ ngOnInit(){
               img_url: data.img_url
             });
           }
+          this.inventario = [...this.inventario];
       }else if(role == "buy_pokemon"){
         // Gacha: se tira la probabilidad de la Mystery Ball
 
@@ -296,6 +297,7 @@ ngOnInit(){
         return;
       }
 
+      this.pokemons = [...this.pokemons];
       localStorage.setItem('inventario', JSON.stringify(this.inventario));
 
       // Los Pokémon capturados se guardan en su propia clave

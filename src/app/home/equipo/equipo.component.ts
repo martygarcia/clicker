@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { IonCard,
   IonCardContent,
   IonCardHeader,
@@ -25,6 +25,7 @@ export class EquipoComponent implements OnInit {
 
   private modalCtrl = inject(ModalController);
   private toastCtrl = inject(ToastController);
+  private cdr = inject(ChangeDetectorRef);
 
   ngOnInit() {
     this.pokemones = JSON.parse(localStorage.getItem('pokemons') ?? '[]');
@@ -88,8 +89,11 @@ export class EquipoComponent implements OnInit {
   }
 
   guardar() {
+    this.inventario = [...this.inventario];
+    this.pokemones = [...this.pokemones];
     localStorage.setItem('inventario', JSON.stringify(this.inventario));
     localStorage.setItem('pokemons', JSON.stringify(this.pokemones));
+    this.cdr.detectChanges();
   }
 
   cancel() {
