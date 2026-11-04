@@ -158,7 +158,7 @@ export class CombatirComponent implements OnInit {
       const o = oppTeam[oi];
       this.currentU = u;
       this.currentO = o;
-      this.cdr.detectChanges();
+      window.location.reload();
 
       // ataca primero el de menor PS máximo
       const uFirst = u.hpMax <= o.hpMax;
@@ -191,7 +191,7 @@ export class CombatirComponent implements OnInit {
           if (atk1 === u) ui++; else oi++; // pasar al siguiente Pokémon
         }
       }
-      this.cdr.detectChanges();
+      window.location.reload();
       setTimeout(step, 900);
     };
     step();
@@ -201,10 +201,10 @@ export class CombatirComponent implements OnInit {
   private pushDmg(side: 'u' | 'o', amount: number) {
     const id = ++this.dmgId; // id único para poder quitarlo luego
     this.damageAnim = [...this.damageAnim, { id, side, amount }]; // añadir animación
-    this.cdr.detectChanges(); // actualizar la vista
+    window.location.reload(); // actualizar la vista
     setTimeout(() => {
       this.damageAnim = this.damageAnim.filter(d => d.id !== id); // quitar tras 0.9s
-      this.cdr.detectChanges();
+      window.location.reload();
     }, 900);
   }
 
@@ -221,7 +221,7 @@ export class CombatirComponent implements OnInit {
     this.currentO = null;
     this.combatiendo = false;
     setTimeout(() => {
-      this.cdr.detectChanges();
+      window.location.reload();
     }, 2500);
     if (win) {
       this.resultado = `¡Ganaste contra ${this.entrenador.name}!`;
@@ -240,7 +240,7 @@ export class CombatirComponent implements OnInit {
       this.resultado = `Perdiste contra ${this.entrenador.name}.`;
       this.mostrarDerrota = true;
     }
-    this.cdr.detectChanges();
+    window.location.reload();
   }
 
   cancel() {
