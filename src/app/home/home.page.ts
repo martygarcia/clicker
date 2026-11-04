@@ -322,9 +322,9 @@ ngOnInit(){
         delay = this.pokemonGanado ? 2200 : 1500;
       }
       if (delay === 0) {
-        window.location.reload();
+        this.cdr.detectChanges();
       } else {
-        setTimeout(() => window.location.reload(), delay);
+        setTimeout(() => this.cdr.detectChanges(), delay);
       }
     }
 

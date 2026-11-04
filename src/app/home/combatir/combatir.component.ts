@@ -221,7 +221,7 @@ export class CombatirComponent implements OnInit {
     this.currentO = null;
     this.combatiendo = false;
     setTimeout(() => {
-      window.location.reload();
+      this.cdr.detectChanges();
     }, 2500);
     if (win) {
       this.resultado = `¡Ganaste contra ${this.entrenador.name}!`;
