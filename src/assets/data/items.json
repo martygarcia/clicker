@@ -69,6 +69,7 @@
             "rareza": "Común",
             "pool": "comun",
             "probabilidad": 75,
+            "shiny": 3,
             "img_url": "assets/img/bronze.png",
             "price": 200
         },
@@ -79,6 +80,7 @@
             "rareza": "Poco común",
             "pool": "poco_comun",
             "probabilidad": 45,
+            "shiny": 3,
             "img_url": "assets/img/silver.png",
             "price": 750
         },
@@ -89,6 +91,7 @@
             "rareza": "Raro",
             "pool": "raro",
             "probabilidad": 25,
+            "shiny": 3,
             "img_url": "assets/img/oro.png",
             "price": 2400
         },
@@ -99,6 +102,7 @@
             "rareza": "Épico",
             "pool": "epico",
             "probabilidad": 12,
+            "shiny": 3,
             "img_url": "assets/img/diamond.png",
             "price": 7000
         },
@@ -109,6 +113,7 @@
             "rareza": "Legendario",
             "pool": "legendario",
             "probabilidad": 7,
+            "shiny": 3,
             "img_url": "assets/img/cosmic.png",
             "price": 20000
         }

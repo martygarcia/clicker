@@ -2,12 +2,15 @@
   <!-- Revelación de la tirada del gacha, dentro de la tienda -->
   @if (revelacion(); as r) {
     <div class="gacha-overlay">
-      <div class="gacha-card">
+      <div class="gacha-card" [class.gacha-card--shiny]="r.ganado?.shiny">
         @if (r.ganado) {
           <img class="gacha-img" [src]="r.ganado.img_url" [alt]="r.ganado.name" />
           <p class="gacha-nombre">{{ r.ganado.name }}</p>
+          @if (r.ganado.shiny) {
+            <p class="gacha-shiny">✨ ¡SHINY! ✨</p>
+          }
         } @else {
-          <img class="gacha-img" src="assets/img/pokeball.jpg" alt="Vacío" />
+          <img class="gacha-img gacha-img--vacio" src="assets/img/pokeball.jpg" alt="Vacío" />
           <p class="gacha-nombre">¡La Mystery Ball estaba vacía!</p>
         }
       </div>

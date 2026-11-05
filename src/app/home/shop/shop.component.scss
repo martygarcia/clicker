@@ -83,9 +83,8 @@ ion-tab-button {
             // Marco circular idéntico para todas las filas
             border-radius: 50%;
             overflow: hidden;
-            // Fondo sutil: aunque el icono traiga transparentes, el círculo
-            // se ve del mismo tamaño en todos los objetos
-            background: rgba(255, 255, 255, 0.08);
+            // Fondo blanco: las imágenes con transparentes se ven sobre blanco
+            background: #ffffff;
 
             img {
                 display: block;

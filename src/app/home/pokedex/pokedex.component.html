@@ -9,6 +9,9 @@
           <div class="dex-card__media">
             <img class="dex-card__img" [src]="e.img" [alt]="e.capturado ? e.name : 'Desconocido'" />
             <span class="dex-card__num">#{{ e.id }}</span>
+            @if (e.capturado) {
+              <span class="dex-card__cant">x{{ e.cantidad }}</span>
+            }
           </div>
 
           <ion-card-header>

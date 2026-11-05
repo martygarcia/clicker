@@ -14,6 +14,7 @@ type EntradaPokedex = {
   tipo: string;
   ps: number;
   capturado: boolean;
+  cantidad: number;
   img: string;
 };
 
@@ -37,15 +38,23 @@ export class PokedexComponent implements OnInit {
     const viejos: any[] = JSON.parse(localStorage.getItem('inventario') ?? '[]').filter(
       (i: any) => i.tipo === 'pokemon' || (i.descripccion ?? '').startsWith('Pokédex #')
     );
-    const nombres = new Set([...guardados, ...viejos].map(p => p.name));
+    // Cuántos ejemplares tienes de cada Pokémon (los repetidos suman)
+    const cantidades = new Map<string, number>();
+    for (const p of [...guardados, ...viejos]) {
+      cantidades.set(p.name, (cantidades.get(p.name) ?? 0) + (p.cantidad ?? 1));
+    }
+
+    // Si tienes alguno shiny, se muestra solo el sprite shiny
+    const brillantes = new Set([...guardados, ...viejos].filter(p => p.shiny).map(p => p.name));
 
     this.entradas = pokedex.map(p => ({
       id: p.id,
       name: p.name,
       tipo: p.tipo,
       ps: p.ps,
-      capturado: nombres.has(p.name),
-      img: `${SPRITE_URL}${p.id}.png`,
+      capturado: cantidades.has(p.name),
+      cantidad: cantidades.get(p.name) ?? 0,
+      img: brillantes.has(p.name) ? `${SPRITE_URL}shiny/${p.id}.png` : `${SPRITE_URL}${p.id}.png`,
     }));
     this.capturados = this.entradas.filter(e => e.capturado).length;
   }

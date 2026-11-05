@@ -102,6 +102,78 @@
   to   { filter: drop-shadow(0 0 28px rgba(255,215,0,0.9)); }
 }
 
+.gacha-img--vacio {
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+/* Celebración de un shiny en la revelación del gacha */
+.gacha-card--shiny {
+  border: 2px solid var(--app-gold);
+  animation: gacha-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), shiny-brillo 1.2s ease-in-out infinite alternate;
+}
+
+.gacha-shiny {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--app-gold);
+  animation: shiny-texto 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes shiny-brillo {
+  from { box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
+  to   { box-shadow: 0 0 45px rgba(255, 215, 0, 1); }
+}
+
+@keyframes shiny-texto {
+  from { transform: scale(1); }
+  to   { transform: scale(1.12); }
+}
+
+/* Animaciones de entrada y de interacción, para todas las pantallas */
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.panel {
+  animation: entrar 0.5s ease-out both;
+}
+
+ion-item {
+  animation: entrar 0.35s ease-out both;
+}
+
+.clicker {
+  transition: transform 0.1s ease-out;
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+ion-button {
+  transition: transform 0.15s ease-out;
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// Quien tenga desactivadas las animaciones del sistema no las ve
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Global para que el inline style de home.page.ts pueda usarla */
 @keyframes flotarPkm {
   from { transform: translate(0, 0) rotate(-6deg); }

@@ -346,11 +346,20 @@ ngOnInit(){
           //coge el ganador sobre la lista de candidatos
           const ganado = candidatos[Math.floor(Math.random() * candidatos.length)];
 
+          // Tirada shiny: esta Mystery Ball tiene su propia probabilidad
+          const esShiny = Math.random() * 100 < data.shiny;
+          const imgPokemon = esShiny ? `${SPRITE_URL}shiny/${ganado.id}.png` : `${SPRITE_URL}${ganado.id}.png`;
+
           const existente = this.pokemons.find(i => i.name === ganado.name);
 
           if (existente) {
             console.log('el pokemon ya lo tienes vamos a convertirlo en clicks')
             existente.cantidad += 1;
+            // Si el repetido es shiny, la entrada pasa a mostrar solo el shiny
+            if (esShiny && !existente.shiny) {
+              existente.shiny = true;
+              existente.img_url = imgPokemon;
+            }
           } else {
             //anadir el campo fecha
             this.pokemons.push({
@@ -363,14 +372,16 @@ ngOnInit(){
               ps_actual: ganado.ps,
               descripccion: `Pokédex #${ganado.id} · ${data.name}`,
               cantidad: 1,
-              img_url: `${SPRITE_URL}${ganado.id}.png`
+              shiny: esShiny,
+              img_url: imgPokemon
             });
           }
           resultado = {
             ganado: {
               name: ganado.name,
               id: ganado.id,
-              img_url: `${SPRITE_URL}${ganado.id}.png`,
+              img_url: imgPokemon,
+              shiny: esShiny,
             },
           };
         } else {

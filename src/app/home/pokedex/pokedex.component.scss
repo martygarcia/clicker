@@ -68,6 +68,18 @@ ion-content {
       object-fit: contain;
     }
 
+    &__cant {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      background: var(--app-gold);
+      color: var(--app-ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
     &__num {
       position: absolute;
       top: 0.5rem;

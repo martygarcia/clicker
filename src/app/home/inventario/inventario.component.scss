@@ -95,13 +95,19 @@ ion-content {
       align-items: center;
       justify-content: center;
       height: 110px;
-      background: white;
+      background: rgba(8, 8, 8, 0.35);
     }
 
     .item-card__img {
+      width: 90px;
+      height: 90px;
       max-width: 70%;
       max-height: 80%;
+      padding: 8px;
+      box-sizing: border-box;
       object-fit: contain;
+      border-radius: 50%;
+      background: #ffffff;
     }
 
     // Cuando el item no trae imagen: inicial del nombre

@@ -156,7 +156,8 @@ export class ShopComponent implements OnInit, OnDestroy {
 
     if (resultado) {
       this.revelacion.set(resultado);
-      await new Promise<void>(r => setTimeout(r, 2200));
+      // Un shiny se queda más tiempo en pantalla para celebrarlo
+      await new Promise<void>(r => setTimeout(r, resultado.ganado?.shiny ? 3500 : 2200));
       this.revelacion.set(null);
     }
   }
