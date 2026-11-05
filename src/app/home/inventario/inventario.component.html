@@ -4,6 +4,9 @@
       {{ vista === 'inventario' ? 'Medallas' : 'Inventario' }}
     </ion-button>
 
+    <p class="mult-total">Total por click: +{{ multTotal }}</p>
+    <p class="mult-desglose">Medallas +{{ bonusMedallas }} · Bolas +{{ multBolas }}</p>
+
     @if (vista === 'inventario') {
       <h1>INVENTARIO</h1>
       <div class="inv-grid">
@@ -22,6 +25,9 @@
             </ion-card-header>
             <ion-card-content class="item-card__desc">
               {{ i.descripccion }}
+              @if (i.multiplicador) {
+                <p>+{{ i.multiplicador }} por unidad</p>
+              }
             </ion-card-content>
           </ion-card>
         } @empty {
@@ -36,10 +42,17 @@
             <div class="item-card__media">
               <img class="item-card__img" [src]="m.foto" [alt]="m.nombre"
                    [style.opacity]="m.obtenida ? 1 : 0.3" />
+              @if (m.obtenida) {
+                <span class="item-card__stock">x{{ m.cantidad }}</span>
+              }
             </div>
             <ion-card-header>
               <ion-card-title class="item-card__name">{{ m.nombre }}</ion-card-title>
             </ion-card-header>
+            <ion-card-content class="item-card__desc">
+              <p>{{ m.descripcion }}</p>
+              <p>{{ m.obtenida ? '+' + m.bonus + ' la 1ª vez, +' + m.bonusRep + ' las repetidas' : 'Sin conseguir' }}</p>
+            </ion-card-content>
           </ion-card>
         }
       </div>

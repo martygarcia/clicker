@@ -1,5 +1,5 @@
 ion-content {
-  --background: var(--app-gradient);
+  --background: var(--app-fondo);
   --color: #fff;
 }
 
@@ -18,13 +18,214 @@ ion-toolbar {
 
 .pokemon-fondo {
   position: absolute;
-  opacity: 1;
+  opacity: 0.85;
   object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
 }
 
-@keyframes flotarPkm {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-10px); }
+@media (prefers-reduced-motion: reduce) {
+  .pokemon-fondo {
+    animation: none !important;
+  }
+}
+
+.columna {
+  position: absolute;
+  top: 4.5rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 172px;
+
+  &--izq {
+    left: 0.5rem;
+    width: 128px;
+  }
+
+  &--der {
+    right: 0.5rem;
+  }
+}
+
+.panel {
+  padding: 0.75rem;
+  border-radius: 1.25rem;
+  background: rgba(8, 8, 8, 0.35);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  text-align: left;
+
+  h4 {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--app-gold);
+  }
+
+  &__vacio {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  &--equipo {
+    max-height: 55vh;
+    overflow-y: auto;
+  }
+
+  &--inventario {
+    position: absolute;
+    left: 0.5rem;
+    bottom: 11rem;
+    z-index: 2;
+    width: 232px;
+    max-height: 34vh;
+    overflow-y: auto;
+  }
+}
+
+.stats-linea {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.85rem;
+
+  b {
+    color: var(--app-gold);
+  }
+}
+
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.inv-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.25rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+
+  &__img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+
+  &__noimg {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  &__name {
+    max-width: 100%;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__mult {
+    font-size: 0.7rem;
+    opacity: 0.85;
+  }
+
+  &__cant {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--app-gold);
+  }
+}
+
+.medallas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  justify-items: center;
+
+  img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+}
+
+.medalla {
+  position: relative;
+
+  &__cant {
+    position: absolute;
+    right: -6px;
+    bottom: -4px;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: var(--app-gold);
+    color: var(--app-ink);
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+}
+
+.equipo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem 0;
+
+  & + & {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  &__img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__ps {
+    font-size: 0.8rem;
+    opacity: 0.9;
+  }
+
+  ion-button {
+    --padding-top: 0;
+    --padding-bottom: 0;
+    min-height: 34px;
+    margin: 0;
+    font-size: 0.8rem;
+  }
 }
 
 .click-nums {
@@ -79,6 +280,17 @@ ion-toolbar {
   &__label {
     font-size: 1rem;
     font-weight: 600;
+    opacity: 0.85;
+  }
+
+  &__mult {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--app-gold);
+  }
+
+  &__desglose {
+    font-size: 0.8rem;
     opacity: 0.85;
   }
 }

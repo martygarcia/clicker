@@ -24,7 +24,9 @@
         }
       ],
       "recompensa": "assets/img/medalla_roca.png",
-      "medalla_nombre": "Medalla Roca"
+      "medalla_nombre": "Medalla Roca",
+      "multiplicador": 5,
+      "descripcion": "La más fácil. Cada victoria suma su bonus al multiplicador de clicks."
     },
     {
       "name": "Líder Misty",
@@ -50,7 +52,9 @@
         }
       ],
       "recompensa": "assets/img/medalla_agua.png",
-      "medalla_nombre": "Medalla Agua"
+      "medalla_nombre": "Medalla Agua",
+      "multiplicador": 10,
+      "descripcion": "Segundo gimnasio. Cada victoria suma su bonus al multiplicador de clicks."
     },
     {
       "name": "Líder Lt. Surge",
@@ -76,7 +80,9 @@
         }
       ],
       "recompensa": "assets/img/medalla_electrio.png",
-      "medalla_nombre": "Medalla Electrico"
+      "medalla_nombre": "Medalla Electrico",
+      "multiplicador": 15,
+      "descripcion": "Medalla del rayo. Cada victoria suma su bonus al multiplicador de clicks."
     },
     {
       "name": "Líder Erika",
@@ -102,7 +108,9 @@
         }
       ],
       "recompensa": "assets/img/medalla_planta.png",
-      "medalla_nombre": "Medalla Planta"
+      "medalla_nombre": "Medalla Planta",
+      "multiplicador": 20,
+      "descripcion": "Gimnasio de planta. Cada victoria suma su bonus al multiplicador de clicks."
     },
     {
       "name": "Líder Blaine",
@@ -128,7 +136,9 @@
         }
       ],
       "recompensa": "assets/img/medalla_fuego.png",
-      "medalla_nombre": "Medalla Fuego"
+      "medalla_nombre": "Medalla Fuego",
+      "multiplicador": 25,
+      "descripcion": "Gimnasio de fuego. Cada victoria suma su bonus al multiplicador de clicks."
     },
     {
       "name": "Líder Sabrina",
@@ -154,7 +164,9 @@
         }
       ],
       "recompensa": "assets/img/medalla_psiquico.png",
-      "medalla_nombre": "Medalla Psiquico"
+      "medalla_nombre": "Medalla Psiquico",
+      "multiplicador": 30,
+      "descripcion": "La más difícil. Cada victoria suma su bonus al multiplicador de clicks."
     }
   ]
 }

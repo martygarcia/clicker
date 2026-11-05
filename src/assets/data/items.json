@@ -3,36 +3,36 @@
         {
             "name": "Poké Ball",
             "description": "Una bola para capturar Pokémon salvajes.",
-            "explicacion": "Multiplica el valor de cada click por 1.2.",
+            "explicacion": "Cada unidad suma +2 al multiplicador de clicks (acumulable).",
             "accion": "sumar_multiplicador",
-            "multiplicador": 1.2,
+            "multiplicador": 2,
             "img_url": "assets/img/pokeball.jpg",
             "price": 50
         },
         {
             "name": "Super Ball",
             "description": "Bola mejorada con mayor tasa de captura.",
-            "explicacion": "Multiplica el valor de cada click por 1.5.",
+            "explicacion": "Cada unidad suma +5 al multiplicador de clicks (acumulable).",
             "accion": "sumar_multiplicador",
-            "multiplicador": 1.5,
+            "multiplicador": 5,
             "img_url": "assets/img/superball.jpg",
             "price": 400
         },
         {
             "name": "Ultra Ball",
             "description": "Bola avanzada con alta tasa de captura.",
-            "explicacion": "Multiplica el valor de cada click por 2.0.",
+            "explicacion": "Cada unidad suma +12 al multiplicador de clicks (acumulable).",
             "accion": "sumar_multiplicador",
-            "multiplicador": 2.0,
+            "multiplicador": 12,
             "img_url": "assets/img/ultraball.jpg",
             "price": 1200
         },
         {
             "name": "Master Ball",
             "description": "La bola perfecta: captura cualquier Pokémon sin fallos.",
-            "explicacion": "Multiplica el valor de cada click por 3.0.",
+            "explicacion": "Cada unidad suma +30 al multiplicador de clicks (acumulable).",
             "accion": "sumar_multiplicador",
-            "multiplicador": 3.0,
+            "multiplicador": 30,
             "img_url": "assets/img/masterball.jpg",
             "price": 5000
         },
@@ -65,50 +65,50 @@
         {
             "name": "Mystery Ball Bronce",
             "description": "Criatura terrestre de baja amenaza. Anida en las rutas iniciales y no suele huir si la miras fijamente.",
-            "explicacion": "Qué hace en tu juego: es la entrada al gacha. Cuesta 200 y tiene un 50% de probabilidad de salirte: la mitad de las tiradas. Lo barato para empezar a llenar la pokedex sin arruinarte.",
+            "explicacion": "Qué hace en tu juego: es la entrada al gacha. Cuesta 200 y tiene un 75% de probabilidad de salirte: tres de cada cuatro tiradas. Lo barato para empezar a llenar la pokedex sin arruinarte.",
             "rareza": "Común",
             "pool": "comun",
-            "probabilidad": 50,
+            "probabilidad": 75,
             "img_url": "assets/img/bronze.png",
             "price": 200
         },
         {
             "name": "Mystery Ball Plata",
             "description": "Criatura voladora de reflejos plateados. Vuela tan bajo que casi roza el suelo, pero nadie la alcanza corriendo.",
-            "explicacion": "Qué hace en tu juego: sube un escalón. Cuesta 750 y sale 27 de cada 100 veces. Es el paso natural cuando la bronce ya se te queda corta.",
+            "explicacion": "Qué hace en tu juego: sube un escalón. Cuesta 750 y sale 45 de cada 100 veces. Es el paso natural cuando la bronce ya se te queda corta.",
             "rareza": "Poco común",
             "pool": "poco_comun",
-            "probabilidad": 27,
+            "probabilidad": 45,
             "img_url": "assets/img/silver.png",
             "price": 750
         },
         {
             "name": "Mystery Ball Oro",
             "description": "Criatura acuática de brillo dorado. Solo emerge cuando el agua está en calma y el cielo despejado.",
-            "explicacion": "Qué hace en tu juego: gama media-alta. Cuesta 2400 y tiene un 15% de probabilidad. Aquí ya empiezas a notar el precio en cada tirada.",
+            "explicacion": "Qué hace en tu juego: gama media-alta. Cuesta 2400 y tiene un 25% de probabilidad. Aquí ya empiezas a notar el precio en cada tirada.",
             "rareza": "Raro",
             "pool": "raro",
-            "probabilidad": 15,
+            "probabilidad": 25,
             "img_url": "assets/img/oro.png",
             "price": 2400
         },
         {
             "name": "Mystery Ball Diamante",
             "description": "Criatura de cuerpo cristalino que refracta la luz. Su aspecto cambia con la temperatura y con el ánimo del que la observa.",
-            "explicacion": "Qué hace en tu juego: ya es caro de verdad. Cuesta 7000 y solo un 6% de probabilidad. Cada tirada de aquí arriba se nota en el bolsillo.",
+            "explicacion": "Qué hace en tu juego: ya es caro de verdad. Cuesta 7000 y solo un 12% de probabilidad. Cada tirada de aquí arriba se nota en el bolsillo.",
             "rareza": "Épico",
             "pool": "epico",
-            "probabilidad": 6,
+            "probabilidad": 12,
             "img_url": "assets/img/diamond.png",
             "price": 7000
         },
         {
             "name": "Mystery Ball Cósmico",
             "description": "Criatura nacida entre estrellas. Duerme millones de años y solo despierta cuando la región entera está en peligro.",
-            "explicacion": "Qué hace en tu juego: la cúspide. Cuesta 20000 y tiene un 2% de probabilidad. Si te sale, es la pieza que enseñas en la pokedex.",
+            "explicacion": "Qué hace en tu juego: la cúspide. Cuesta 20000 y tiene un 7% de probabilidad. Si te sale, es la pieza que enseñas en la pokedex.",
             "rareza": "Legendario",
             "pool": "legendario",
-            "probabilidad": 2,
+            "probabilidad": 7,
             "img_url": "assets/img/cosmic.png",
             "price": 20000
         }

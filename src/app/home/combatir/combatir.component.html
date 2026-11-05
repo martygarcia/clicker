@@ -65,6 +65,52 @@
         </div>
       </div>
     </div>
+
+    <div class="equipos">
+      <div class="equipo">
+        <h4>Tu equipo</h4>
+        @for (p of userTeam; track $index) {
+          <div class="equipo-fila" [class.actual]="$index === indiceU" [class.ko]="p.hp <= 0">
+            @if (p.img_url) {
+              <img class="equipo-fila__img" [src]="p.img_url" [alt]="p.name" />
+            }
+            <div class="equipo-fila__info">
+              <span class="equipo-fila__nombre">
+                {{ p.name }}
+                @if ($index === indiceU) { · en combate }
+              </span>
+              <ion-progress-bar [value]="p.hp / p.hpMax" color="success"></ion-progress-bar>
+              <span class="equipo-fila__ps">{{ p.hp }} / {{ p.hpMax }} PS</span>
+            </div>
+          </div>
+        }
+        @if (userTeam[indiceU + 1]; as sig) {
+          <p class="siguiente">Siguiente: {{ sig.name }}</p>
+        }
+      </div>
+
+      <div class="equipo">
+        <h4>Rival</h4>
+        @for (p of rivales; track $index) {
+          <div class="equipo-fila" [class.actual]="$index === indiceO" [class.ko]="p.hp <= 0">
+            @if (p.img_url) {
+              <img class="equipo-fila__img" [src]="p.img_url" [alt]="p.name" />
+            }
+            <div class="equipo-fila__info">
+              <span class="equipo-fila__nombre">
+                {{ p.name }}
+                @if ($index === indiceO) { · en combate }
+              </span>
+              <ion-progress-bar [value]="p.hp / p.hpMax" color="danger"></ion-progress-bar>
+              <span class="equipo-fila__ps">{{ p.hp }} / {{ p.hpMax }} PS</span>
+            </div>
+          </div>
+        }
+        @if (rivales[indiceO + 1]; as sig) {
+          <p class="siguiente">Siguiente: {{ sig.name }}</p>
+        }
+      </div>
+    </div>
   }
 
   @if (mostrarGacha && premio) {

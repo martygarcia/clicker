@@ -4,7 +4,7 @@
 }
 
 ion-content {
-  --background: var(--app-gradient);
+  --background: var(--app-fondo-modal);
   --color: #fff;
 }
 
@@ -36,6 +36,19 @@ ion-content {
     --color: #fff;
     margin: 0.5rem 0;
     font-weight: bold;
+  }
+
+  .mult-total {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--app-gold);
+  }
+
+  .mult-desglose {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    opacity: 0.85;
   }
 
   .vacio {

@@ -12,7 +12,7 @@ ion-tabs {
 // El fondo vive en ion-content (#background-content está posicionado
 // de forma fija detrás del scroll), así que no se desplaza con la lista.
 ion-content {
-    --background: var(--app-gradient);
+    --background: var(--app-fondo-modal);
     --color: #fff;
 }
 
@@ -41,12 +41,13 @@ ion-tab-button {
 
     ion-title {
         margin: 1rem;
-        font-size: clamp(2rem, 10vw, 4rem);
+        font-size: clamp(1.5rem, 6vw, 2.5rem);
         font-weight: bold;
         color: #fff;
 
         .shop-clicks {
             color: var(--app-gold);
+            font-size: 0.8em;
         }
     }
 

@@ -1,5 +1,5 @@
 ion-content {
-  --background: var(--app-gradient);
+  --background: var(--app-fondo-modal);
   --color: #fff;
 }
 
@@ -75,20 +75,20 @@ ion-content {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  margin: 2rem 0;
+  margin: 0.75rem 0;
 }
 
 .fighter {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
   width: 40%;
 }
 
 .fighter-img {
-  width: 96px;
-  height: 96px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
   animation: shake 0.4s ease-in-out;
 }
@@ -112,8 +112,86 @@ ion-content {
 
 .fighter-hp {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   opacity: 0.9;
+}
+
+.fighter-name,
+.fighter-tipo {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.equipos {
+  display: flex;
+  gap: 10px;
+  margin-top: 0.75rem;
+}
+
+.equipo {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(8, 8, 8, 0.35);
+
+  h4 {
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--app-gold);
+    text-transform: uppercase;
+  }
+}
+
+.equipo-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+
+  &.actual {
+    outline: 2px solid var(--app-gold);
+  }
+
+  &.ko {
+    opacity: 0.5;
+  }
+
+  &__img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 1px;
+  }
+
+  &__nombre {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+
+  &__ps {
+    font-size: 0.8rem;
+    opacity: 0.9;
+  }
+}
+
+.siguiente {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--app-gold);
 }
 
 @keyframes dmgFloat {

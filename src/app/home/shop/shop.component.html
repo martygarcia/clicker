@@ -1,4 +1,18 @@
 <ion-tabs no-router>
+  <!-- Revelación de la tirada del gacha, dentro de la tienda -->
+  @if (revelacion(); as r) {
+    <div class="gacha-overlay">
+      <div class="gacha-card">
+        @if (r.ganado) {
+          <img class="gacha-img" [src]="r.ganado.img_url" [alt]="r.ganado.name" />
+          <p class="gacha-nombre">{{ r.ganado.name }}</p>
+        } @else {
+          <img class="gacha-img" src="assets/img/pokeball.jpg" alt="Vacío" />
+          <p class="gacha-nombre">¡La Mystery Ball estaba vacía!</p>
+        }
+      </div>
+    </div>
+  }
   <!-- PESTAÑA 1: ITEMS (la tienda actual) -->
   <ion-tab tab="items">
     <div class="ion-page">
@@ -6,7 +20,7 @@
         <div class="shop-body">
           <!-- TITLE -->
           <ion-title>
-            SHOP <span class="shop-clicks">{{clicks}}</span> Clicks
+            SHOP <span class="shop-clicks">{{ MostrarGeo(clicks) }}</span> Clicks
           </ion-title>
 
           <ion-grid>
@@ -42,7 +56,7 @@
                 <div class="item-preview">
                   <h3>{{ i.name }}</h3>
                   <p>{{ i.description }}</p>
-                  <span class="rareza">{{ i.multiplicador ? 'Multiplicador x' + i.multiplicador : 'Sin multiplicador' }}</span>
+                  <span class="rareza">{{ i.multiplicador ? '+' + i.multiplicador + ' por unidad' : 'Sin multiplicador' }}</span>
                   <span class="precio">{{ i.price }} $</span>
                 </div>
               </ng-template>
@@ -76,7 +90,7 @@
         <div class="shop-body">
           <!-- TITLE -->
           <ion-title>
-            GACHA <span class="shop-clicks">{{clicks}}</span> Clicks
+            GACHA <span class="shop-clicks">{{ MostrarGeo(clicks) }}</span> Clicks
           </ion-title>
 
           <ion-grid>

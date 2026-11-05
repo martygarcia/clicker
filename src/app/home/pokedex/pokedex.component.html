@@ -1,0 +1,29 @@
+<ion-content>
+  <div class="dex-body">
+    <h1>POKÉDEX</h1>
+    <p class="dex-progreso">{{ capturados }} / {{ entradas.length }} capturados</p>
+
+    <div class="dex-grid">
+      @for (e of entradas; track e.id) {
+        <ion-card class="dex-card" [class.dex-card--bloqueado]="!e.capturado">
+          <div class="dex-card__media">
+            <img class="dex-card__img" [src]="e.img" [alt]="e.capturado ? e.name : 'Desconocido'" />
+            <span class="dex-card__num">#{{ e.id }}</span>
+          </div>
+
+          <ion-card-header>
+            <ion-card-title class="dex-card__name">{{ e.capturado ? e.name : '???' }}</ion-card-title>
+          </ion-card-header>
+
+          @if (e.capturado) {
+            <ion-card-content class="dex-card__desc">
+              {{ e.tipo }} · {{ e.ps }} PS
+            </ion-card-content>
+          }
+        </ion-card>
+      }
+    </div>
+
+    <ion-button class="close-button" (click)="cancel()">Cerrar</ion-button>
+  </div>
+</ion-content>

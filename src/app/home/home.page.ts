@@ -2,15 +2,18 @@ import { Component,OnInit,signal,inject,ChangeDetectorRef } from '@angular/core'
 import { ModalController ,
   IonHeader, IonGrid,IonRow,IonCol,
   IonToolbar, IonTitle, IonContent,
-  ToastController ,IonButton,IonIcon } from '@ionic/angular';
+  ToastController ,IonButton,IonIcon, IonProgressBar } from '@ionic/angular';
 import { ShopComponent } from './shop/shop.component'
 import { InventarioComponent } from './inventario/inventario.component'
-import { EquipoComponent } from './equipo/equipo.component'
 import { CombatirComponent } from './combatir/combatir.component'
+import { PokedexComponent } from './pokedex/pokedex.component'
+import { FACTOR_REPETIDA, bonusDe, cantidadMedalla, multiplicadorBolas, multiplicadorMedallas, multiplicadorTotal } from './medallas'
+import { MostrarGeo } from './formato'
 import { addIcons } from 'ionicons';
-import { cart, paw, cube, trophy } from 'ionicons/icons'
+import { cart, paw, cube, trophy, book } from 'ionicons/icons'
 import pokedex from '../../assets/data/pokedex.json'
 import catalogo from '../../assets/data/items.json'
+import entrenadores from '../../assets/data/entrenadores.json'
 
 // URL de prueba: cuando tengas las imágenes locales, cámbiala por
 // `assets/img/pokemon/${id}.png`
@@ -44,13 +47,19 @@ type PokemonFondo = {
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
 imports: [IonIcon, IonHeader, IonToolbar,
-  IonTitle, IonContent, IonButton,IonGrid,IonRow,IonCol],
+  IonTitle, IonContent, IonButton,IonGrid,IonRow,IonCol, IonProgressBar],
 })
 export class HomePage implements OnInit {
 
 ngOnInit(){
   this.numero_conta = Number(localStorage.getItem('clicks')) || 0;
-  this.multiplicador = Number(localStorage.getItem('multiplicador')) || 1;
+  this.bonusMedallas = Math.round((multiplicadorMedallas() - 1) * 100) / 100;
+  this.multTotal = multiplicadorTotal();
+  this.multBolas = multiplicadorBolas();
+
+  const gacha = JSON.parse(localStorage.getItem('gacha') ?? '{"tiradas":0,"aciertos":0}');
+  this.gachaTiradas = gacha.tiradas;
+  this.gachaAciertos = gacha.aciertos;
 
   // Leer inventario guardado y asignarlo a la propiedad de la clase
   const guardado = localStorage.getItem('inventario');
@@ -59,6 +68,29 @@ ngOnInit(){
   // Pokémon capturados: array propia con su propia clave en localStorage
   const guardados = localStorage.getItem('pokemons');
   this.pokemons = JSON.parse(guardados ?? '[]');
+
+  // Pokémon antiguos que quedaron en el inventario (mismo criterio que equipo)
+  const viejos = this.inventario.filter(
+    i => i.tipo === 'pokemon' || (i.descripccion ?? '').startsWith('Pokédex #')
+  );
+  this.pokemons = [...this.pokemons, ...viejos].map(p => {
+    const ps_max = p.ps_max ?? pokedex.find(f => f.name === p.name)?.ps ?? 100;
+    return { ...p, ps_max, ps_actual: p.ps_actual ?? ps_max };
+  });
+
+  // Medallas obtenidas (guardadas como texto o como {nombre, foto})
+  const medallasGuardadas: any[] = JSON.parse(localStorage.getItem('medallas') ?? '[]');
+  this.medallas = (entrenadores as any).entrenadores
+    .filter((e: any) => medallasGuardadas.some((m: any) =>
+      typeof m === 'string' ? m === e.medalla_nombre : m.nombre === e.medalla_nombre
+    ))
+    .map((e: any) => ({
+      nombre: e.medalla_nombre,
+      foto: e.recompensa,
+      bonus: e.multiplicador,
+      bonusRep: e.multiplicador * FACTOR_REPETIDA,
+      cantidad: cantidadMedalla(e.medalla_nombre),
+    }));
 
   // Fondo de Pokémon capturados: una imagen por Pokémon del gacha
   const pkmFondo: PokemonFondo[] = [];
@@ -115,7 +147,7 @@ ngOnInit(){
   private modalCtrl = inject(ModalController);
 
   constructor() {
-    addIcons({cart, paw, cube, trophy});
+    addIcons({cart, paw, cube, trophy, book});
   }
 
   numero_conta:number = 0;
@@ -128,12 +160,28 @@ ngOnInit(){
   bolasFondo: BolaFondo[] = [];
   // Pokémon capturados flotando en el fondo
   pokemonsFondo: PokemonFondo[] = [];
+  // Medallas obtenidas, para el panel de la esquina izquierda
+  medallas: { nombre: string; foto: string; bonus: number; bonusRep: number; cantidad: number }[] = [];
   // Números flotantes de clicks
   clicksAnim: { id: number; x: number; y: number; valor: number }[] = [];
   private clickAnimId = 0;
 
   //Modificaciones
-  multiplicador:number = 0;
+  // Clicks que da cada pulsación: 1 + medallas + bolas del inventario
+  multTotal:number = 1;
+  // Bonus que dan las medallas, para el título del panel
+  bonusMedallas:number = 0;
+  // Bonus que dan las bolas del inventario (suma de cantidad x multiplicador)
+  multBolas:number = 0;
+
+  // Estadísticas: tiradas del gacha y cuántas han dado Pokémon
+  gachaTiradas:number = 0;
+  gachaAciertos:number = 0;
+  totalPokedex:number = pokedex.length;
+
+  get pokemonsUnicos(): number {
+    return new Set(this.pokemons.map(p => p.name)).size;
+  }
   
   async MostratMensaje(txt:string) {
     const toast = await this.toastController.create({
@@ -147,7 +195,7 @@ ngOnInit(){
 
   contador(){
     //Incrementar el contador los click
-    this.numero_conta = this.numero_conta + this.multiplicador;
+    this.numero_conta = this.numero_conta + this.multTotal;
     this.updateLocal();
 
     // Número flotante que muestra el valor del click
@@ -156,7 +204,7 @@ ngOnInit(){
       id,
       x: 40 + Math.random() * 20,
       y: 40 + Math.random() * 20,
-      valor: this.multiplicador,
+      valor: this.multTotal,
     }];
     setTimeout(() => {
       this.clicksAnim = this.clicksAnim.filter(c => c.id !== id);
@@ -165,31 +213,7 @@ ngOnInit(){
   }
 
   MostrarGeo(valor: number): string {
-    if (valor < 1e3) {
-      return valor.toFixed(1);
-    } else if (valor >= 1e3 && valor < 1e6) {
-      return (Math.floor(valor / 1e2) / 10).toFixed(1) + 'k';
-    } else if (valor >= 1e6 && valor < 1e9) {
-      return (Math.floor(valor / 1e5) / 10).toFixed(1) + 'M';
-    } else if (valor >= 1e9 && valor < 1e12) {
-      return (Math.floor(valor / 1e8) / 10).toFixed(1) + 'B';
-    } else if (valor >= 1e12 && valor < 1e15) {
-      return (Math.floor(valor / 1e11) / 10).toFixed(1) + 'T';
-    } else if (valor >= 1e15 && valor < 1e18) {
-      return (Math.floor(valor / 1e14) / 10).toFixed(1) + 'Qa';
-    } else if (valor >= 1e18 && valor < 1e21) {
-      return (Math.floor(valor / 1e17) / 10).toFixed(1) + 'Qi';
-    } else if (valor >= 1e21 && valor < 1e24) {
-      return (Math.floor(valor / 1e20) / 10).toFixed(1) + 'Sx';
-    } else if (valor >= 1e24 && valor < 1e27) {
-      return (Math.floor(valor / 1e23) / 10).toFixed(1) + 'Sp';
-    } else if (valor >= 1e27 && valor < 1e30) {
-      return (Math.floor(valor / 1e26) / 10).toFixed(1) + 'Oc';
-    } else if (valor >= 1e30 && valor < 1e33) {
-      return (Math.floor(valor / 1e29) / 10).toFixed(1) + 'No';
-    } else {
-      return (Math.floor(valor / 1e32) / 10).toFixed(1) + 'Dc';
-    }
+    return MostrarGeo(valor);
   }
 
   restarClick(num_clicks: number){
@@ -201,24 +225,83 @@ ngOnInit(){
     localStorage.setItem('clicks', String(this.numero_conta.toFixed(1)));
   }
 
+  // Objetos del inventario que quedan en stock (los Pokémon ya salen en Equipo)
+  get objetos(): any[] {
+    return this.inventario
+      .filter(i => i.tipo !== 'pokemon' && !(i.descripccion ?? '').startsWith('Pokédex #') && i.cantidad > 0)
+      .map(i => ({ ...i, multiplicador: bonusDe(i) }));
+  }
+
+  ratio(p: any): number {
+    return p.ps_max > 0 ? p.ps_actual / p.ps_max : 0;
+  }
+
+  colorVida(p: any): string {
+    const r = this.ratio(p);
+    return r > 0.5 ? 'success' : r > 0.2 ? 'warning' : 'danger';
+  }
+
+  revivir(p: any) {
+    const item = this.inventario.find(i => i.name === 'Revivir');
+    if (!item || item.cantidad <= 0) {
+      this.MostratMensaje('Debes comprar Revivir');
+      return;
+    }
+    item.cantidad -= 1;
+    p.ps_actual = p.ps_max;
+    this.guardarEquipo();
+  }
+
+  curar(p: any, tipo: 'pocion' | 'super') {
+    if ((p.ps_actual ?? 0) >= (p.ps_max ?? 0)) {
+      this.MostratMensaje('El Pokémon ya está al máximo de PS');
+      return;
+    }
+    const nombre = tipo === 'pocion' ? 'Poción' : 'Poción Super';
+    const item = this.inventario.find(i => i.name === nombre);
+    if (!item || item.cantidad <= 0) {
+      this.MostratMensaje(`Debes comprar ${nombre}`);
+      return;
+    }
+    item.cantidad -= 1;
+    const cura = tipo === 'pocion' ? 20 : 50;
+    p.ps_actual = Math.min(p.ps_max, (p.ps_actual ?? 0) + cura);
+    this.guardarEquipo();
+  }
+
+  private guardarEquipo() {
+    this.inventario = [...this.inventario];
+    this.pokemons = [...this.pokemons];
+    localStorage.setItem('inventario', JSON.stringify(this.inventario));
+    localStorage.setItem('pokemons', JSON.stringify(this.pokemons));
+  }
+
   async openShop() {
+    let compro = false;
+
     const modal = await this.modalCtrl.create({
       component: ShopComponent,
+      componentProps: {
+        alComprar: (data: any, role: string) => {
+          compro = true;
+          return this.procesarCompra(data, role);
+        },
+      },
     });
-      modal.present();
+    await modal.present();
+    await modal.onWillDismiss();
 
-      const { data, role } = await modal.onWillDismiss();
+    // Al cerrar, recarga solo si se ha comprado algo
+    if (compro) {
+      window.location.reload();
+    }
+  }
 
-      // Si el usuario pulsa "Cerrar", no es compra: no se paga nada
-      if (role !== 'buy' && role !== 'buy_pokemon') {
-        return;
-      }
+  private async procesarCompra(data: any, role: string): Promise<{ ganado: any } | undefined> {
+    let resultado: { ganado: any } | undefined;
 
-      // antes del gacha, del toast o de cualquier cosa que falle abajo.
-      this.restarClick(data.price);
-
-      // Mensaje del gacha, que se mostrará al final con todo ya guardado
-      let mensajeResultado = '';
+    // Se descuenta el precio antes del gacha, del toast o de cualquier cosa que falle abajo.
+    this.restarClick(data.price);
 
       if(role == "buy"){
         //Objeto del item comprado
@@ -243,6 +326,13 @@ ngOnInit(){
 
         //calculo el numero ramdom solo se actua en caso de q no sea mayor a la probabilad q tiene el data.probabilidad
         const acierto = Math.random() * 100 < data.probabilidad;
+
+        const gacha = JSON.parse(localStorage.getItem('gacha') ?? '{"tiradas":0,"aciertos":0}');
+        gacha.tiradas += 1;
+        if (acierto) gacha.aciertos += 1;
+        localStorage.setItem('gacha', JSON.stringify(gacha));
+        this.gachaTiradas = gacha.tiradas;
+        this.gachaAciertos = gacha.aciertos;
 
         if (acierto) {
           // Pokémon aleatorio del tramo que toca a esta bola
@@ -276,21 +366,16 @@ ngOnInit(){
               img_url: `${SPRITE_URL}${ganado.id}.png`
             });
           }
-          mensajeResultado = `¡Ha salido ${ganado.name}!`;
-
-          // Dispara la animación de revelación en pantalla
-          this.pokemonGanado = {
-            name: ganado.name,
-            id: ganado.id,
-            img_url: `${SPRITE_URL}${ganado.id}.png`,
+          resultado = {
+            ganado: {
+              name: ganado.name,
+              id: ganado.id,
+              img_url: `${SPRITE_URL}${ganado.id}.png`,
+            },
           };
-          this.mostrarGacha.set(true);
         } else {
-          mensajeResultado = 'La Mystery Ball estaba vacía...';
-
           // Misma animación de revelación, pero indicando que no salió nada
-          this.pokemonGanado = null;
-          this.mostrarGacha.set(true);
+          resultado = { ganado: null };
         }
       }else {
         console.log("algo ha salido mal")
@@ -303,31 +388,8 @@ ngOnInit(){
       // Los Pokémon capturados se guardan en su propia clave
       localStorage.setItem('pokemons', JSON.stringify(this.pokemons));
 
-      // Efectos del multiplicador del item
-      if(data.multiplicador > this.multiplicador){
-        localStorage.setItem('multiplicador', String(data.multiplicador.toFixed(1)));
-      }
 
-      // El resultado del gacha se muestra ya con inventario y clicks
-      // guardados, y después se recarga (con un pequeño retraso para que
-      // se vea la animación de revelación)
-      if (mensajeResultado) {
-        await this.MostratMensaje(mensajeResultado);
-      }
-
-      // Compra normal: recarga inmediata. Gacha: espera a que se vea
-      // la animación de revelación antes de recargar.
-      // Gacha con Pokémon: 2.2s para la animación. Gacha vacío: solo lo que
-      // dura el toast (1.5s). Compra normal: inmediato.
-      let delay = 0;
-      if (role === 'buy_pokemon') {
-        delay = this.pokemonGanado ? 2200 : 1500;
-      }
-      if (delay === 0) {
-        window.location.reload();
-      } else {
-        setTimeout(() => window.location.reload(), delay);
-      }
+      return resultado;
     }
 
   async openInventario() {
@@ -337,9 +399,9 @@ ngOnInit(){
     await modal.present();
   }
 
-  async openEquipo() {
+  async openPokedex() {
     const modal = await this.modalCtrl.create({
-      component: EquipoComponent,
+      component: PokedexComponent,
     });
     await modal.present();
   }
@@ -349,6 +411,9 @@ ngOnInit(){
       component: CombatirComponent,
     });
     await modal.present();
+    // Al cerrar, recarga para que el inicio lea la vida, medallas y multiplicador nuevos
+    await modal.onWillDismiss();
+    window.location.reload();
   }
 
   anadirLocalStore(nombre: any,valor: any){

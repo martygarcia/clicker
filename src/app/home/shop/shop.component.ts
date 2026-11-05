@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { IonGrid, IonCol, IonRow, IonButton, IonTitle, ModalController, PopoverController, InfiniteScrollCustomEvent,
   IonAvatar,
   IonContent,
@@ -15,6 +15,7 @@ import { IonGrid, IonCol, IonRow, IonButton, IonTitle, ModalController, PopoverC
 import { addIcons } from 'ionicons';
 import { bag, paw } from 'ionicons/icons';
 import data from '../../../assets/data/items.json'
+import { MostrarGeo } from '../formato'
 
 type ShopItem = {
   key: string;
@@ -56,9 +57,18 @@ export class ShopComponent implements OnInit, OnDestroy {
   pokemons: Pokemon[] = [];
   clicks: number = 0;
 
+  MostrarGeo = MostrarGeo;
+
   // Key del item cuya vista previa (popover) está abierta por toque/click.
   // Con ratón no se usa: el hover nativo del popover gestiona su apertura.
   previewAbierto: string | null = null;
+
+  // La pasa home.page.ts al abrir la tienda: procesa la compra sin cerrarla.
+  // En el gacha devuelve el resultado para mostrarlo aquí.
+  alComprar!: (item: any, role: string) => Promise<{ ganado: any } | undefined>;
+
+  // Resultado de la tirada que se está revelando (null = ninguna)
+  revelacion = signal<{ ganado: any } | null>(null);
 
   // Catálogo completo en memoria (de aquí se van repartiendo las páginas)
   private todos: ShopItem[] = [];
@@ -130,17 +140,25 @@ export class ShopComponent implements OnInit, OnDestroy {
     this.popoverCtrl.dismiss();
   }
 
-  buyItem(item: ShopItem){
+  async buyItem(item: ShopItem){
     this.previewAbierto = null;
     this.popoverCtrl.dismiss();
-    return this.modalCtrl.dismiss(item, 'buy');
+    await this.alComprar(item, 'buy');
+    this.clicks = Number(localStorage.getItem('clicks'));
   }
 
   // Rol distinto para que home.page.ts sepa que es una tirada de gacha
-  buyPokemon(poke: Pokemon){
+  async buyPokemon(poke: Pokemon){
     this.previewAbierto = null;
     this.popoverCtrl.dismiss();
-    return this.modalCtrl.dismiss(poke, 'buy_pokemon');
+    const resultado = await this.alComprar(poke, 'buy_pokemon');
+    this.clicks = Number(localStorage.getItem('clicks'));
+
+    if (resultado) {
+      this.revelacion.set(resultado);
+      await new Promise<void>(r => setTimeout(r, 2200));
+      this.revelacion.set(null);
+    }
   }
 
   // confirm() {

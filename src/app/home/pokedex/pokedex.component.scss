@@ -1,0 +1,112 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+ion-content {
+  --background: var(--app-fondo-modal);
+  --color: #fff;
+}
+
+.dex-body {
+  padding: 1rem;
+  text-align: center;
+
+  h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+    font-weight: 800;
+    color: #fff;
+    margin: 1rem 0 0.5rem;
+    text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .dex-progreso {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--app-gold);
+  }
+
+  .close-button {
+    margin-top: 1.5rem;
+    --background: rgba(255, 255, 255, 0.14);
+    --color: #fff;
+    --border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .dex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 700px;
+    margin: 1.5rem auto 0;
+  }
+
+  .dex-card {
+    --background: rgba(8, 8, 8, 0.35);
+    --color: #fff;
+    --border-radius: 1rem;
+    margin: 0;
+    text-align: left;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+
+    &__media {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 110px;
+      background: white;
+    }
+
+    &__img {
+      max-width: 80%;
+      max-height: 85%;
+      object-fit: contain;
+    }
+
+    &__num {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      background: var(--app-gold);
+      color: var(--app-ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    ion-card-header {
+      padding: 0.75rem 0.9rem 0.25rem;
+    }
+
+    &__name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      text-transform: capitalize;
+    }
+
+    &__desc {
+      padding-top: 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    // Sin capturar: silueta negra y sin datos
+    &--bloqueado {
+      .dex-card__img {
+        filter: brightness(0);
+        opacity: 0.85;
+      }
+
+      .dex-card__name {
+        color: rgba(255, 255, 255, 0.5);
+      }
+    }
+  }
+}

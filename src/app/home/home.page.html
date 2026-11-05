@@ -19,10 +19,88 @@
     }
   </div>
 
+  <!-- Columna izquierda: medallas e inventario -->
+  <div class="columna columna--izq">
+    <div class="panel panel--medallas">
+      <h4>Medallas +{{ bonusMedallas }}</h4>
+      <div class="medallas-grid">
+        @for (m of medallas; track m.nombre) {
+          <div class="medalla" [title]="m.nombre + ' · +' + m.bonus + ' la 1ª vez, +' + m.bonusRep + ' las repetidas'">
+            <img [src]="m.foto" [alt]="m.nombre" />
+            <span class="medalla__cant">x{{ m.cantidad }}</span>
+          </div>
+        } @empty {
+          <p class="panel__vacio">Ninguna</p>
+        }
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Inventario (esquina inferior izquierda) -->
+  <div class="panel panel--inventario">
+    <h4>Inventario +{{ multBolas }}</h4>
+    <div class="inv-grid">
+      @for (i of objetos; track $index) {
+        <div class="inv-item">
+          @if (i.img_url) {
+            <img class="inv-item__img" [src]="i.img_url" [alt]="i.name" />
+          } @else {
+            <span class="inv-item__noimg">{{ i.name.charAt(0) }}</span>
+          }
+          <span class="inv-item__name">{{ i.name }}</span>
+          <span class="inv-item__cant">x{{ i.cantidad }}</span>
+          @if (i.multiplicador) {
+            <span class="inv-item__mult">+{{ i.multiplicador }} por ud.</span>
+          }
+        </div>
+      } @empty {
+        <p class="panel__vacio">Vacío</p>
+      }
+    </div>
+  </div>
+
+  <!-- Columna derecha: equipo con vida y curar/revivir -->
+  <div class="columna columna--der">
+    <div class="panel panel--equipo">
+      <h4>Equipo</h4>
+      @for (p of pokemons; track $index) {
+        <div class="equipo-item">
+          <div class="equipo-item__head">
+            @if (p.img_url) {
+              <img class="equipo-item__img" [src]="p.img_url" [alt]="p.name" />
+            }
+            <span class="equipo-item__name">{{ p.name }}</span>
+          </div>
+          <ion-progress-bar [value]="ratio(p)" [color]="colorVida(p)"></ion-progress-bar>
+          <span class="equipo-item__ps">{{ p.ps_actual }}/{{ p.ps_max }} PS</span>
+          @if (p.ps_actual <= 0) {
+            <ion-button size="small" color="danger" (click)="revivir(p)">Revivir</ion-button>
+          } @else {
+            <ion-button size="small" color="primary" (click)="curar(p, 'pocion')">Poción</ion-button>
+            <ion-button size="small" color="secondary" (click)="curar(p, 'super')">Super</ion-button>
+          }
+        </div>
+      } @empty {
+        <p class="panel__vacio">Sin Pokémon</p>
+      }
+    </div>
+
+    <div class="panel panel--stats">
+      <h4>Estadísticas</h4>
+      <p class="stats-linea"><span>Por click</span><b>+{{ multTotal }}</b></p>
+      <p class="stats-linea"><span>Pokémon</span><b>{{ pokemonsUnicos }} / {{ totalPokedex }}</b></p>
+      <p class="stats-linea"><span>Tiradas totales</span><b>{{ gachaTiradas }}</b></p>
+      <p class="stats-linea"><span>Tiradas con recompensa</span><b>{{ gachaAciertos }}</b></p>
+    </div>
+  </div>
+
   <div class="game">
     <div class="score">
       <span class="score__value">{{ MostrarGeo(numero_conta) }}</span>
       <span class="score__label">Clicks</span>
+      <span class="score__mult">Total por click: +{{ multTotal }}</span>
+      <span class="score__desglose">Medallas +{{ bonusMedallas }} · Bolas +{{ multBolas }}</span>
     </div>
 
     <img
@@ -55,9 +133,9 @@
           </ion-button>
         </ion-col>
         <ion-col>
-          <ion-button class="shop-button" shape="round" (click)="openEquipo()">
-            <ion-icon name="paw" slot="start"></ion-icon>
-            Equipo
+          <ion-button class="shop-button" shape="round" (click)="openPokedex()">
+            <ion-icon name="book" slot="start"></ion-icon>
+            Pokédex
           </ion-button>
         </ion-col>
         <ion-col>

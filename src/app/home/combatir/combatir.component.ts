@@ -2,6 +2,7 @@ import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonProgressBar, ModalController, ToastController } from '@ionic/angular';
 import pokedex from '../../../assets/data/pokedex.json';
 import entrenadores from '../../../assets/data/entrenadores.json';
+import { registrarVictoria } from '../medallas';
 
 // Tabla de tipos de 1ª generación (multiplicadores: 2 = super eficaz, 0.5 = poco eficaz, 0 = inmune)
 const TYPE_CHART: Record<string, Record<string, number>> = {
@@ -76,6 +77,10 @@ export class CombatirComponent implements OnInit {
   damageAnim: { id: number; side: 'u' | 'o'; amount: number }[] = [];
   private dmgId = 0;
   premio: { name: string; img_url: string } | null = null;
+  // Equipo rival y posición de cada bando en la lista (para ver quién sigue)
+  rivales: any[] = [];
+  indiceU = 0;
+  indiceO = 0;
 
   private modalCtrl = inject(ModalController);
   private toastCtrl = inject(ToastController);
@@ -146,19 +151,20 @@ export class CombatirComponent implements OnInit {
     }));
 
   
+    this.rivales = oppTeam;
     this.runBattle(this.userTeam, oppTeam);
   }
 
   private runBattle(userTeam: any[], oppTeam: any[]) {
-    let ui = 0, oi = 0;
+    this.indiceU = 0;
+    this.indiceO = 0;
     const step = () => {
-      if (ui >= userTeam.length) { this.finish(false); return; }
-      if (oi >= oppTeam.length) { this.finish(true); return; }
-      const u = userTeam[ui];
-      const o = oppTeam[oi];
+      if (this.indiceU >= userTeam.length) { this.finish(false); return; }
+      if (this.indiceO >= oppTeam.length) { this.finish(true); return; }
+      const u = userTeam[this.indiceU];
+      const o = oppTeam[this.indiceO];
       this.currentU = u;
       this.currentO = o;
-      window.location.reload();
 
       // ataca primero el de menor PS máximo
       const uFirst = u.hpMax <= o.hpMax;
@@ -177,7 +183,7 @@ export class CombatirComponent implements OnInit {
       if (def1.hp <= 0) {
         def1.hp = 0; // se debilita
         this.log.push(`${def1.name} se debilitó.`);
-        if (def1 === u) ui++; else oi++; // pasar al siguiente Pokémon
+        if (def1 === u) this.indiceU++; else this.indiceO++; // pasar al siguiente Pokémon
       } else {
         // Si sobrevive, contraataca
         const mult2 = multTipo(def1.tipo, atk1.tipo);
@@ -188,10 +194,10 @@ export class CombatirComponent implements OnInit {
         if (atk1.hp <= 0) {
           atk1.hp = 0;
           this.log.push(`${atk1.name} se debilitó.`);
-          if (atk1 === u) ui++; else oi++; // pasar al siguiente Pokémon
+          if (atk1 === u) this.indiceU++; else this.indiceO++; // pasar al siguiente Pokémon
         }
       }
-      window.location.reload();
+      this.cdr.detectChanges();
       setTimeout(step, 900);
     };
     step();
@@ -201,10 +207,9 @@ export class CombatirComponent implements OnInit {
   private pushDmg(side: 'u' | 'o', amount: number) {
     const id = ++this.dmgId; // id único para poder quitarlo luego
     this.damageAnim = [...this.damageAnim, { id, side, amount }]; // añadir animación
-    window.location.reload(); // actualizar la vista
     setTimeout(() => {
       this.damageAnim = this.damageAnim.filter(d => d.id !== id); // quitar tras 0.9s
-      window.location.reload();
+      this.cdr.detectChanges();
     }, 900);
   }
 
@@ -220,16 +225,14 @@ export class CombatirComponent implements OnInit {
     this.currentU = null;
     this.currentO = null;
     this.combatiendo = false;
-    setTimeout(() => {
-      window.location.reload();
-    }, 2500);
     if (win) {
-      this.resultado = `¡Ganaste contra ${this.entrenador.name}!`;
+      this.resultado = `¡Ganaste contra ${this.entrenador.name}! +${this.entrenador.multiplicador}x`;
       this.medalla = this.entrenador.recompensa;
       this.premio = { name: this.entrenador.name, img_url: this.entrenador.recompensa };
       this.mostrarGacha = true;
       const medallaNombre = this.entrenador.medalla_nombre ?? `Medalla ${this.entrenador.tipo}`;
       const medallaFoto = this.entrenador.recompensa;
+      registrarVictoria(medallaNombre);
       const medallas = JSON.parse(localStorage.getItem('medallas') ?? '[]');
       const yaTiene = medallas.some((m: any) => (typeof m === 'string' ? m === medallaNombre : m.nombre === medallaNombre));
       if (!yaTiene) {
@@ -240,7 +243,9 @@ export class CombatirComponent implements OnInit {
       this.resultado = `Perdiste contra ${this.entrenador.name}.`;
       this.mostrarDerrota = true;
     }
-    window.location.reload();
+    // Los carteles de premio/derrota no tienen botón: cerramos solos para volver al inicio
+    setTimeout(() => this.cancel(), 3000);
+    this.cdr.detectChanges();
   }
 
   cancel() {
